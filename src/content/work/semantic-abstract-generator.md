@@ -2,7 +2,7 @@
 title: Semantic Abstract Generator
 summary: Fine-tuning T5 to generate research abstracts and evaluating outputs against human-written references.
 area: Applied ML
-order: 2
+order: 3
 tools: [T5, PyTorch Lightning, Hugging Face]
 repository: https://github.com/aaaa760/Semantic-Abstract-Generator
 ---

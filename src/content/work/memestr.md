@@ -2,7 +2,7 @@
 title: Memestr
 summary: Content ingestion, search, and real-time engagement for a decentralized social app.
 area: Full stack
-order: 3
+order: 4
 tools: [FastAPI, MySQL, React, Nostr]
 repository: https://github.com/aaaa760/memestr
 ---
