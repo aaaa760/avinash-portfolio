@@ -24,6 +24,6 @@ const { Content } = await render(entry);
       <ul class="tags" aria-label="Technologies">{tools.map(tool => <li>{tool}</li>)}</ul>
     </header>
     <div class="prose"><Content /></div>
-    {repository && <a class="button" href={repository}>View repository <span aria-hidden="true">↗</span></a>}
+    {repository && <a class="button" href={repository} target="_blank" rel="noopener">View repository <span aria-hidden="true">↗</span></a>}
   </article>
 </Base>

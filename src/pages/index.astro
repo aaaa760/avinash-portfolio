@@ -1,4 +1,4 @@
-﻿---
+---
 import Base from '../layouts/Base.astro';
 import { cvUrl } from '../links';
 
@@ -75,7 +75,7 @@ const universityProjects = [
       <p class="intro">I’m a software engineer working across AI and backend infrastructure. At athenahealth, I built an AWS pipeline that recovered about 89% of failures automatically. At Aligned Cardio, I build document extraction and workflow automation on Azure.</p>
       <div class="actions">
         <a class="button" href="#journey">Explore my experience <span aria-hidden="true">↘</span></a>
-        <a class="text-link" href={cvUrl}>View CV <span aria-hidden="true">↗</span></a>
+        <a class="text-link" href={cvUrl} target="_blank" rel="noopener">View CV <span aria-hidden="true">↗</span></a>
       </div>
     </div>
     <figure class="portrait">
@@ -144,7 +144,7 @@ const universityProjects = [
     <div class="work-grid">
       {universityProjects.map(({ title, detail, tools, href }) => (
         <article class="work-card" data-reveal>
-          <h3>{href ? <a href={href}>{title} <span aria-hidden="true">↗</span></a> : title}</h3>
+          <h3>{href ? <a href={href} target="_blank" rel="noopener">{title} <span aria-hidden="true">↗</span></a> : title}</h3>
           <p>{detail}</p>
           <ul class="tags" aria-label="Technologies">{tools.map(tool => <li>{tool}</li>)}</ul>
         </article>
@@ -158,10 +158,10 @@ const universityProjects = [
       <li><a href="mailto:vavinash.appala@gmail.com" aria-label="Email Avinash" title="Email">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>
       </a></li>
-      <li><a href="https://www.linkedin.com/in/venkata-avinash-appala-947910200/" aria-label="LinkedIn" title="LinkedIn">
+      <li><a href="https://www.linkedin.com/in/venkata-avinash-appala-947910200/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 11v5m0-8h.01M12 16v-5m0 2a2 2 0 0 1 4 0v3"/></svg>
       </a></li>
-      <li><a href="https://github.com/aaaa760" aria-label="GitHub" title="GitHub">
+      <li><a href="https://github.com/aaaa760" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.8-1.33-3.8-1.33-.5-1.3-1.24-1.64-1.24-1.64-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 1.72 2.63 1.22 3.27.93.1-.73.4-1.22.72-1.5-2.5-.29-5.13-1.25-5.13-5.56 0-1.23.44-2.23 1.16-3.02-.12-.29-.5-1.43.11-2.98 0 0 .95-.3 3.09 1.15a10.75 10.75 0 0 1 5.63 0c2.14-1.45 3.08-1.15 3.08-1.15.61 1.55.23 2.69.12 2.98.72.79 1.16 1.79 1.16 3.02 0 4.32-2.63 5.27-5.14 5.55.4.35.76 1.04.76 2.1v3.08c0 .3.2.64.77.53A11.25 11.25 0 0 0 12 .75Z"/></svg>
       </a></li>
     </ul>
