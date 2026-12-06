@@ -20,4 +20,4 @@ npm run build
 npm run preview
 ```
 
-Import the GitHub repository in Vercel and select the Astro preset. The build command is `npm run build` and the output directory is `dist`. Use a preview deployment to review the content before launching. Add an updated public résumé when it is ready.
+Pushes to `main` build and deploy the site through [GitHub Actions](https://github.com/aaaa760/avinash-portfolio/actions) to [GitHub Pages](https://aaaa760.github.io/avinash-portfolio/). The workflow can also be run manually from the Actions tab. The Astro base path is `/avinash-portfolio/`.
