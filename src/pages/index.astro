@@ -1,88 +1,169 @@
----
-import { getCollection } from 'astro:content';
+﻿---
 import Base from '../layouts/Base.astro';
+import { cvUrl } from '../links';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const work = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
 const journey = [
-  { dates: 'Oct 2026 — Present', role: 'AI Engineer', company: 'Aligned Cardio', detail: 'I build document processing services, backend APIs, and automated workflows on Azure.',
+  {
+    dates: 'Oct 2026 — Present', role: 'AI Engineer', company: 'Aligned Cardio',
+    detail: 'Document extraction, healthcare workflow automation, and application deployment on Azure.',
     highlights: [
-      'Migrated an application from Google Cloud to Microsoft Azure.',
-      'Deployed services to Azure Container Apps and built backend APIs with FastAPI.',
+      'Migrated an existing application from Google Cloud to Microsoft Azure.',
+      'Packaged FastAPI services as Docker images and deployed them to Azure Container Apps.',
       'Built PDF extraction workflows using Azure AI Document Intelligence and OCR.',
       'Automated prior authorization workflows and built data pipelines in Microsoft Fabric.',
-    ] },
-  { dates: 'Sep 2024 — Oct 2026', role: 'Software Engineer', company: 'athenahealth', detail: 'Built LLM processing pipelines, rule evaluation services, and caching for production systems.' },
-  { dates: 'Jun — Aug 2024', role: 'Software Engineer Intern', company: 'HappyFox', detail: 'Built product education pages and automated content creation with Django and Wagtail.' },
-  { dates: 'Dec 2023 — May 2024', role: 'Full Stack Developer Intern', company: 'Memestr', detail: 'Built ingestion and discovery features for a decentralized social app.' },
-  { dates: '2020 — 2024', role: 'B.Tech, Computer Science', company: 'Shiv Nadar University', detail: 'Specialized in data science and machine learning.' },
+    ],
+  },
+  {
+    dates: 'Sep 2024 — Oct 2026', role: 'Software Engineer', company: 'athenahealth',
+    detail: 'Built fault-tolerant LLM pipelines on AWS and backend services for healthcare claims.',
+    highlights: [
+      'Built a four-stage FastAPI and OpenAI pipeline on AWS ECS, S3, RDS PostgreSQL, and SQS to turn payer rules into structured records for semantic search.',
+      'Implemented automated retries and exponential backoff that recovered about 89% of pipeline failures, with monitoring in Prometheus, Grafana, and CloudWatch.',
+      'Implemented nested rule evaluation with 20+ operators and built FindClaim to help the team validate claims across 1,276 rules and four production contexts.',
+      'Built a Redux and Memcached caching layer that reduced database hits by up to 95% and brought API responses under 10 ms. Load-tested seven core rule retrieval APIs.',
+      'Developed a shared Java library that reduced rule development time by 40%.',
+    ],
+  },
+  {
+    dates: 'Jun — Aug 2024', role: 'Software Engineer Intern', company: 'HappyFox',
+    detail: 'Built a product education site and automated content publishing.',
+    highlights: [
+      'Built HappyFox University with React and Tailwind CSS.',
+      'Automated page generation across multiple products with Django and Wagtail CMS.',
+    ],
+  },
+  {
+    dates: 'Dec 2023 — May 2024', role: 'Full Stack Developer Intern', company: 'Memestr',
+    detail: 'Built content discovery and real-time engagement for a decentralized social app.',
+    highlights: [
+      'Scheduled ingestion and indexing of trending Nostr content with FastAPI, MySQL, and cron jobs.',
+      'Built threaded comments and used Nostr relays to publish engagement events in real time.',
+      'Built the React interface, including an in-browser meme editor with direct publishing to Nostr.',
+    ],
+  },
+  {
+    dates: 'May — Jul 2023', role: 'Software Engineer Intern', company: 'Mount Meru Group',
+    detail: 'Built sales dashboards and web tools, and tested a cashless fuel application.',
+    highlights: [
+      'Built a Power BI dashboard to analyze three financial years of agricultural sales.',
+      'Developed a React interface and an Express admin panel.',
+      'Conducted user acceptance testing across four modules of a cashless fuel application.',
+    ],
+  },
 ];
 
+const skills = [
+  { title: 'AI & data pipelines', tools: ['LLM integration', 'RAG', 'Vector search', 'OCR', 'Azure AI Document Intelligence', 'Microsoft Fabric'] },
+  { title: 'Backend engineering', tools: ['Python', 'Java', 'FastAPI', 'Spring Boot', 'REST APIs', 'PostgreSQL', 'MySQL', 'Memcached'] },
+  { title: 'Cloud & delivery', tools: ['Azure Container Apps', 'AWS ECS', 'S3', 'RDS', 'SQS', 'Docker', 'Jenkins', 'Bitbucket Pipelines'] },
+  { title: 'Observability & testing', tools: ['Prometheus', 'Grafana', 'CloudWatch', 'OpenSearch', 'Pytest', 'JUnit', 'Load testing'] },
+];
+
+const universityProjects = [
+  { title: 'Semantic Abstract Generator', detail: 'Fine-tuned T5 to generate research abstracts and measured 75% semantic similarity to human-written references.', tools: ['T5', 'PyTorch Lightning', 'Hugging Face'], href: base + '/work/semantic-abstract-generator/' },
+  { title: 'FarmEasy', detail: 'Built a marketplace for produce sales and farm equipment rentals, with a CNN that detects plant disease from leaf images.', tools: ['MongoDB', 'Express', 'React', 'Node.js', 'CNN'] },
+  { title: 'Zoo Management System', detail: 'Built a zoo operations app with separate views for users and administrators.', tools: ['React', 'MySQL', 'Express', 'Tailwind CSS'] },
+  { title: 'Warranty NFT', detail: 'Built a warranty verification and ownership platform and deployed its smart contract to the Polygon testnet.', tools: ['Next.js', 'Polygon', 'MetaMask'] },
+];
 ---
-<Base title="Avinash | AI Engineer" description="Avinash builds production AI and backend systems. Explore work in LLM pipelines, document processing, and cloud migration.">
+<Base title="Avinash | AI & Backend Engineer" description="Venkata Avinash Appala builds fault-tolerant backend services and production AI pipelines across AWS and Azure.">
   <section class="shell hero" aria-labelledby="intro">
-    <div>
-      <p class="eyebrow">AI &amp; backend engineering</p>
-      <h1 id="intro">Hi, I’m Avinash<span>.</span></h1>
-      <p class="intro">I build production AI and backend systems, with a focus on LLM pipelines, performance, and reliability.</p>
+    <div class="hero-copy">
+      <p class="eyebrow hero-kicker">Hi, I’m Avinash</p>
+      <h1 id="intro">I build AI systems <span>for production.</span></h1>
+      <p class="intro">I’m a software engineer working across AI and backend infrastructure. At athenahealth, I built an AWS pipeline that recovered about 89% of failures automatically. At Aligned Cardio, I build document extraction and workflow automation on Azure.</p>
       <div class="actions">
-        <a class="button" href="#work">Explore my work <span aria-hidden="true">↓</span></a>
-        <a class="text-link" href={base + '/assets/avinash-cv.pdf'} download="Avinash-CV.pdf">Download CV <span aria-hidden="true">↓</span></a>
+        <a class="button" href="#journey">Explore my experience <span aria-hidden="true">↘</span></a>
+        <a class="text-link" href={cvUrl}>View CV <span aria-hidden="true">↗</span></a>
       </div>
     </div>
     <figure class="portrait">
       <img src={base + '/assets/avinash.webp'} alt="Portrait of Avinash" width="1478" height="1488" fetchpriority="high" />
+      <figcaption><span aria-hidden="true"></span> AI &amp; backend engineering</figcaption>
     </figure>
   </section>
 
-  <section class="shell section about" id="about" aria-labelledby="about-heading">
+  <section class="shell section about" id="about" aria-labelledby="about-heading" data-reveal>
     <h2 id="about-heading">About</h2>
     <div class="about-copy">
-      <p>I’m an AI Engineer at Aligned Cardio. I build Python services that extract data from documents and automate multi-step workflows. My recent work includes migrating an application from Google Cloud to Azure and building data pipelines in Microsoft Fabric.</p>
-      <p>Previously, I built production LLM pipelines and backend services at athenahealth. I’m interested in the engineering that makes AI systems dependable in production, from handling failures to making outputs easier to validate.</p>
-    </div>
-  </section>
-
-  <section class="shell section" id="work" aria-labelledby="work-heading">
-    <h2 id="work-heading">Selected work</h2>
-    <div class="work-grid grid gap-4 md:grid-cols-2">
-      {work.map(({ id, data }, index) => (
-        <article class:list={['work-card', index === 0 && 'featured md:col-span-2']}>
-          <p class="eyebrow">{data.area}</p>
-          <h3><a href={`${base}/work/${id}/`}>{data.title} <span aria-hidden="true">↗</span></a></h3>
-          <p>{data.summary}</p>
-          <ul class="tags" aria-label="Technologies">{data.tools.map(tool => <li>{tool}</li>)}</ul>
-        </article>
-      ))}
+      <p>When a job fails halfway through a pipeline, I want to know which step failed, what data it left behind, and whether I can retry that step safely. I bring that mindset to LLM integrations, cloud migrations, and the backend services they run on.</p>
+      <p>I also enjoy building tools that make it easier for engineers to validate their work. At athenahealth, my team adopted FindClaim for testing claims, and a prototype from the AI-Native Hackathon became an internal engineering tool.</p>
     </div>
   </section>
 
   <section class="shell section" id="journey" aria-labelledby="journey-heading">
     <h2 id="journey-heading">Experience</h2>
     <ol class="timeline">
-      {journey.map(entry => (
-        <li>
-          <p class="dates">{entry.dates}</p>
-          <div>
-            <h3>{entry.role} <span>· {entry.company}</span></h3>
-            <p>{entry.detail}</p>
-            {entry.highlights && (
-              <ul class="experience-highlights">
-                {entry.highlights.map(highlight => <li>{highlight}</li>)}
-              </ul>
-            )}
-          </div>
+      {journey.map(({ dates, role, company, detail, highlights }) => (
+        <li data-reveal>
+          <details class="experience-entry">
+            <summary>
+              <span class="dates">{dates}</span>
+              <span class="experience-overview">
+                <span class="experience-role">{role} <span>· {company}</span></span>
+                <span class="experience-detail">{detail}</span>
+              </span>
+              <span class="disclosure-icon" aria-hidden="true"></span>
+            </summary>
+            <ul class="experience-highlights">
+              {highlights.map(highlight => <li>{highlight}</li>)}
+            </ul>
+          </details>
         </li>
       ))}
     </ol>
   </section>
 
-  <section class="shell section contact" id="contact" aria-labelledby="contact-heading">
-    <div><h2 id="contact-heading">Let’s connect.</h2><p>I’m happy to talk about applied AI, backend engineering, and the systems you’re building.</p></div>
-    <div class="actions">
-      <a class="button" href="https://www.linkedin.com/in/venkata-avinash-appala-947910200/">LinkedIn <span aria-hidden="true">↗</span></a>
-      <a class="text-link" href="https://github.com/aaaa760">GitHub <span aria-hidden="true">↗</span></a>
-      <a class="text-link" href={base + '/assets/avinash-cv.pdf'} download="Avinash-CV.pdf">Download CV <span aria-hidden="true">↓</span></a>
+  <section class="shell section" id="skills" aria-labelledby="skills-heading">
+    <h2 id="skills-heading">Skills</h2>
+    <div class="skills-grid">
+      {skills.map(({ title, tools }) => (
+        <div class="skill-group" data-reveal>
+          <h3>{title}</h3>
+          <ul class="tags">{tools.map(tool => <li>{tool}</li>)}</ul>
+        </div>
+      ))}
     </div>
+  </section>
+
+  <section class="shell section" id="education" aria-labelledby="education-heading">
+    <h2 id="education-heading">Education</h2>
+    <div class="degree" data-reveal>
+      <div>
+        <h3>Shiv Nadar Institute of Eminence</h3>
+        <p>B.Tech in Computer Science and Engineering</p>
+        <p>Specialization in Data Science and Machine Learning</p>
+      </div>
+      <div class="degree-meta">
+        <p class="dates">Aug 2020 — May 2024</p>
+        <p class="dates">CGPA 8.47 / 10</p>
+      </div>
+    </div>
+    <h3 class="university-projects-heading">University projects</h3>
+    <div class="work-grid">
+      {universityProjects.map(({ title, detail, tools, href }) => (
+        <article class="work-card" data-reveal>
+          <h3>{href ? <a href={href}>{title} <span aria-hidden="true">↗</span></a> : title}</h3>
+          <p>{detail}</p>
+          <ul class="tags" aria-label="Technologies">{tools.map(tool => <li>{tool}</li>)}</ul>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="shell section contact" id="contact" aria-labelledby="contact-heading" data-reveal>
+    <div><h2 id="contact-heading">Let’s connect.</h2><p>I’m happy to talk about applied AI, backend engineering, and the systems you’re building.</p></div>
+    <ul class="contact-links">
+      <li><a href="mailto:vavinash.appala@gmail.com" aria-label="Email Avinash" title="Email">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>
+      </a></li>
+      <li><a href="https://www.linkedin.com/in/venkata-avinash-appala-947910200/" aria-label="LinkedIn" title="LinkedIn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 11v5m0-8h.01M12 16v-5m0 2a2 2 0 0 1 4 0v3"/></svg>
+      </a></li>
+      <li><a href="https://github.com/aaaa760" aria-label="GitHub" title="GitHub">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.8-1.33-3.8-1.33-.5-1.3-1.24-1.64-1.24-1.64-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 1.72 2.63 1.22 3.27.93.1-.73.4-1.22.72-1.5-2.5-.29-5.13-1.25-5.13-5.56 0-1.23.44-2.23 1.16-3.02-.12-.29-.5-1.43.11-2.98 0 0 .95-.3 3.09 1.15a10.75 10.75 0 0 1 5.63 0c2.14-1.45 3.08-1.15 3.08-1.15.61 1.55.23 2.69.12 2.98.72.79 1.16 1.79 1.16 3.02 0 4.32-2.63 5.27-5.14 5.55.4.35.76 1.04.76 2.1v3.08c0 .3.2.64.77.53A11.25 11.25 0 0 0 12 .75Z"/></svg>
+      </a></li>
+    </ul>
   </section>
 </Base>

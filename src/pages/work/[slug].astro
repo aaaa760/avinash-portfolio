@@ -16,7 +16,7 @@ const { Content } = await render(entry);
 ---
 <Base title={`${title} | Avinash`} description={summary}>
   <article class="shell case-study">
-    <a class="text-link back-link" href={base + '/#work'}>← All work</a>
+    <a class="text-link back-link" href={base + (entry.id === 'semantic-abstract-generator' ? '/#education' : '/#journey')}>← Back to portfolio</a>
     <header>
       <p class="eyebrow">{area}</p>
       <h1>{title}</h1>
